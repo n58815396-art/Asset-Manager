@@ -1,0 +1,231 @@
+You must strictly follow these system-level architecture and performance rules. These are NON-NEGOTIABLE.
+
+---
+
+🧠 DATABASE RULES (MONGODB + INDEXING)
+
+- Database: MongoDB (Mongoose or Prisma MongoDB driver)
+
+INDEXING (CRITICAL RULE)
+
+- EVERY query MUST use indexes
+- NEVER perform full collection scan
+
+Apply indexes on:
+
+- userId
+
+- videoId
+
+- createdAt
+
+- views
+
+- tags
+
+- category
+
+- trendingScore
+
+- seriesId
+
+- Use compound indexes where needed
+
+- Use text indexes for search
+
+Example:
+
+- search → text index
+- trending → (views + engagement + time decay index)
+
+---
+
+🎥 VIDEO STREAMING ARCHITECTURE (CDN BASED)
+
+CORE RULE:
+
+- Video MUST NEVER be served from backend server
+- Backend server MUST NEVER download video files
+
+---
+
+VIDEO PLAYBACK FLOW
+
+1. Client requests video metadata from API server
+2. API server returns:
+   - CDN playlist URL (HLS / m3u8)
+3. Video player loads playlist directly from CDN
+4. Player fetches chunks (.ts segments) from CDN
+
+👉 Server is NOT involved in streaming
+
+---
+
+IMPORTANT:
+
+- Use HLS streaming (m3u8 playlists)
+- Adaptive bitrate support required
+
+---
+
+🌐 CDN CONFIGURATION
+
+TWO SEPARATE CDNs (MANDATORY)
+
+1. Video CDN
+
+- Stores:
+  - video chunks
+  - playlists (m3u8)
+
+2. Thumbnail CDN
+
+- Stores:
+  - thumbnails
+  - preview images
+
+---
+
+ENV VARIABLES (STRICT)
+
+.env must include:
+
+- VIDEO_CDN_URL=
+- THUMBNAIL_CDN_URL=
+
+---
+
+USAGE RULES:
+
+- Player → VIDEO_CDN_URL
+- Thumbnails → THUMBNAIL_CDN_URL
+- NEVER mix both CDNs
+
+---
+
+⚠️ BACKEND STREAMING RULE
+
+- Backend will ONLY return playlist URL
+- Example response:
+
+{
+"videoId": "...",
+"title": "...",
+"playlistUrl": "VIDEO_CDN_URL/video123/master.m3u8"
+}
+
+---
+
+🔐 AUTH SYSTEM (GOOGLE ONLY)
+
+- Use Google OAuth (Gmail login)
+- No manual email/password system
+
+FLOW:
+
+1. User clicks "Login with Google"
+2. Google returns user profile
+3. Create or update user in DB
+4. Generate JWT session
+
+Store:
+
+- email
+- name
+- profile image
+
+---
+
+🧩 SERVER ARCHITECTURE
+
+SERVER 1 → MAIN APP SERVER
+
+- Handles:
+  - UI data
+  - user data
+  - recommendations
+  - metadata
+- DOES NOT handle uploads
+- DOES NOT handle video streaming
+
+---
+
+SERVER 2 → UPLOAD & VIDEO MANAGEMENT SERVER
+
+- Separate service
+- Will:
+  - Upload videos
+  - Generate thumbnails
+  - Generate HLS playlists
+  - Store CDN links in DB
+
+---
+
+IMPORTANT RULE:
+
+- Both servers:
+  
+  - Use SAME database
+  - DO NOT directly communicate
+
+- Upload server will:
+  
+  - Write to database
+
+- Main server will:
+  
+  - Read from database
+
+---
+
+CURRENT DEVELOPMENT MODE
+
+- Both servers can exist in same repo for development
+- But MUST be designed as independent services
+
+---
+
+🔄 VIDEO UPLOAD FLOW
+
+1. Upload server receives video
+2. Process video:
+   - Convert to HLS (m3u8 + chunks)
+3. Upload to VIDEO CDN
+4. Generate thumbnail
+5. Upload thumbnail to THUMBNAIL CDN
+6. Save metadata in MongoDB
+
+---
+
+📦 DATA STRUCTURE CONSISTENCY
+
+- Upload server and main app MUST follow same schema
+- Define shared types in "/packages/types"
+
+---
+
+⚡ PERFORMANCE RULES
+
+- Use caching (Redis) for:
+  
+  - trending
+  - recommendations
+  - home feed
+
+- Use pagination everywhere
+
+- Use lazy loading
+
+---
+
+🚨 FINAL STRICT RULES
+
+- NO server-side video streaming
+- NO database full scan
+- NO mixed CDN usage
+- NO tight coupling between services
+- ALL systems must be scalable
+
+---
+
+Follow all rules strictly. Do not simplify or skip any system.

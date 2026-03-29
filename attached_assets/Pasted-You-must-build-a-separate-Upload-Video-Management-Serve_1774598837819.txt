@@ -1,0 +1,209 @@
+You must build a separate Upload & Video Management Server as an independent backend service.
+
+This server MUST be isolated from the main app server.
+
+---
+
+🧠 PURPOSE
+
+This server handles:
+
+- Video upload
+- Video processing
+- HLS conversion (m3u8 + chunks)
+- Thumbnail generation
+- CDN upload
+- Metadata storage in MongoDB
+
+---
+
+📁 STRUCTURE (STRICT)
+
+apps/
+├── upload-service/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── routes/
+│   │   ├── processors/
+│   │   ├── utils/
+│   │   ├── config/
+│   │   ├── models/
+│   │   ├── middlewares/
+│   │   ├── jobs/
+│   │   ├── queue/
+│   │   └── index.ts
+
+---
+
+⚙️ TECH STACK
+
+- Node.js (Fastify recommended)
+- TypeScript
+- MongoDB (Mongoose)
+- FFmpeg (video processing)
+- BullMQ (queue system)
+- Redis (job queue)
+
+---
+
+🔁 UPLOAD FLOW (STRICT IMPLEMENTATION)
+
+1. User uploads video
+2. Save temporarily (local temp folder)
+3. Add job to queue
+
+---
+
+PROCESSING PIPELINE (ASYNC)
+
+STEP 1: VALIDATION
+
+- Check file size
+- Check format (mp4 only)
+
+---
+
+STEP 2: DETERMINE TYPE
+
+- < 2 minutes → Shorts
+- «2 minutes → Long video»
+
+---
+
+STEP 3: HLS CONVERSION
+
+Use FFmpeg:
+
+- Convert video into:
+  - master.m3u8
+  - multiple resolution streams (360p, 720p, 1080p)
+  - .ts chunks
+
+---
+
+STEP 4: THUMBNAIL GENERATION
+
+- Extract frame using FFmpeg
+- Generate thumbnail (jpg/webp)
+
+---
+
+STEP 5: CDN UPLOAD
+
+Upload:
+
+- HLS files → VIDEO_CDN_URL
+- Thumbnail → THUMBNAIL_CDN_URL
+
+---
+
+STEP 6: SAVE METADATA (MongoDB)
+
+Store:
+
+- title
+- description
+- tags
+- videoType (short/long)
+- playlistUrl
+- thumbnailUrl
+- duration
+- userId
+- createdAt
+
+---
+
+🔗 API ENDPOINTS
+
+POST /upload
+
+- Upload video
+- Return jobId
+
+---
+
+GET /upload/status/:jobId
+
+- Returns:
+  - processing
+  - completed
+  - failed
+
+---
+
+POST /video/metadata
+
+- Save title, tags, description, series info
+
+---
+
+📦 SERIES SYSTEM SUPPORT
+
+If user selects series:
+
+- Save:
+  - seriesId
+  - part (for shorts)
+  - session & episode (for long videos)
+
+---
+
+🧵 QUEUE SYSTEM (IMPORTANT)
+
+- Use BullMQ
+- Jobs:
+  - video-processing
+  - thumbnail-generation
+  - CDN-upload
+
+---
+
+🛑 IMPORTANT RULES
+
+- DO NOT block request during processing
+- ALL heavy work must be async (queue)
+- DO NOT send video through main server
+- DO NOT store video permanently locally
+
+---
+
+🔐 AUTH (SAME AS MAIN SERVER)
+
+- Use JWT from main server
+- Verify token before upload
+
+---
+
+🌐 ENV VARIABLES
+
+.env:
+
+- MONGO_URI=
+- REDIS_URL=
+- VIDEO_CDN_URL=
+- THUMBNAIL_CDN_URL=
+- JWT_SECRET=
+
+---
+
+⚡ PERFORMANCE
+
+- Use streaming upload (no full memory load)
+- Clean temp files after processing
+- Retry failed jobs
+
+---
+
+🚨 FINAL RULE
+
+This server must be:
+
+- Independent
+- Scalable
+- Queue-based
+- Production-ready
+
+---
+
+Build complete working upload service with all modules.

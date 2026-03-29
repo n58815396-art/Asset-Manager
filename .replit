@@ -1,0 +1,58 @@
+modules = ["nodejs-24"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "artifacts/upload-service: Upload Service"
+
+[[workflows.workflow]]
+name = "artifacts/upload-service: Upload Service"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/upload-service run dev"
+waitForPort = 8008
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+VIDEO_CDN_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample"
+THUMBNAIL_CDN_URL = "https://images.unsplash.com"
+JWT_SECRET = "blh-platform-jwt-secret-2026"
+UPLOAD_PORT = "8008"
+
+[nix]
+packages = ["zip"]

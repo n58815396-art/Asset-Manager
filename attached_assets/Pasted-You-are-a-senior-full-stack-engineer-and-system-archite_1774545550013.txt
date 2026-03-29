@@ -1,0 +1,337 @@
+You are a senior full-stack engineer and system architect. Build a modern, scalable, modular video platform web app + mobile-ready PWA inspired by YouTube, Instagram, and Netflix.
+
+---
+
+🔥 CORE REQUIREMENTS
+
+- Ultra-fast performance (use modern frameworks and optimized rendering)
+- Clean modular architecture (every logic in separate files)
+- Highly scalable (future features easily added)
+- Maintainable (single-file responsibility rule)
+- Responsive (mobile-first + PWA support)
+
+---
+
+🧠 TECH STACK (MANDATORY)
+
+Frontend:
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Zustand (state management)
+- React Query / TanStack Query (data fetching)
+- Framer Motion (animations)
+
+Backend (Main App Server):
+
+- Node.js (Fastify or Express)
+- TypeScript
+- PostgreSQL (via Prisma ORM)
+- Redis (for caching + recommendations)
+
+Microservices:
+
+- Recommendation Engine Service (separate service)
+- Upload Service (completely separate server, NOT connected to main server directly)
+
+---
+
+📁 PROJECT STRUCTURE (STRICTLY FOLLOW)
+
+root/
+├── apps/
+│   ├── web/ (Next.js frontend)
+│   ├── api/ (Main backend server)
+│   ├── upload-service/ (separate server)
+│   ├── recommendation-service/ (microservice)
+│
+├── packages/
+│   ├── ui/ (shared UI components)
+│   ├── utils/ (helpers)
+│   ├── types/ (shared types)
+│
+├── database/
+│   ├── schema.prisma
+│   ├── seed.ts
+
+---
+
+🧩 FILE DESIGN RULES
+
+- One feature = one folder
+- One logic = one file
+- No large files (max 300 lines)
+- API routes separated per feature
+- Components atomic structure:
+  - atoms/
+  - molecules/
+  - organisms/
+  - sections/
+
+---
+
+🌐 UI STRUCTURE
+
+HEADER
+
+- Top right:
+  - Logo + Name: "BLH"
+  - Search icon
+
+SEARCH SYSTEM (INSTAGRAM + YOUTUBE HYBRID)
+
+Behavior:
+
+- Click search icon → open search page
+- Show reels grid (3 per row, vertical)
+- Click input → reels disappear
+- Show recent searches + keyboard
+
+Search results pattern:
+
+- 2 rows shorts (2x2)
+- 6 long videos
+- repeat pattern
+
+---
+
+NAVIGATION BAR (LIKE YOUTUBE)
+
+- Home
+- Category
+- Newest
+- Fully functional routing
+
+---
+
+NETFLIX STYLE BANNER
+
+- Auto sliding Top 10 videos
+- Manual scroll also enabled
+- Smooth animation
+
+---
+
+SHORTS SECTION
+
+- Title: Scrolls
+- 2x2 grid
+- Infinite scroll
+
+---
+
+LONG VIDEOS SECTION
+
+- 6 videos per section
+- Show:
+  - Thumbnail
+  - Title
+  - Channel
+  - Views
+
+---
+
+BOTTOM NAVBAR (FIXED)
+
+- Home
+- Category
+- Scrolls
+- Trending
+- Profile
+- Always visible
+
+---
+
+👤 PROFILE PAGE
+
+- Profile image
+
+- Followers
+
+- Sections:
+  
+  - Scrolls
+  - Videos
+  - Posts
+  - Series
+
+- Settings icon (top right)
+
+---
+
+🎬 SHORTS PLAYER (ADVANCED)
+
+- Like / Comment / Share / Save
+- Music link → opens related reels
+- Caption expandable (like YouTube Shorts)
+
+SPECIAL FEATURE:
+
+- "S" button:
+  - Opens mini tab
+  - Shows parts (1,2,3,4...)
+  - Click → play that part
+
+---
+
+🎥 LONG VIDEO PLAYER (YOUTUBE LEVEL)
+
+Features:
+
+- 10 sec seek
+- Quality control
+- Speed control
+- Zoom
+- Auto-play
+- Mute
+
+Below player:
+
+- Title
+- Channel + follow button
+- Views
+- Like/Share/Save
+
+SERIES SYSTEM:
+
+- Session selector
+- Episodes slider
+- Active episode highlighted (red line)
+
+Below:
+
+- Comments
+- 10 suggested videos
+
+---
+
+🧠 RECOMMENDATION ENGINE
+
+- NOT simple sorting
+- Build scoring system:
+
+Score factors:
+
+- Watch time
+- Likes
+- Shares
+- Comments
+- User interaction
+
+Feed behavior:
+
+- Randomized but personalized
+- Different on every refresh
+- Works like YouTube/Instagram
+
+Apply to:
+
+- Home
+- Scrolls
+- Search preview
+- Trending page
+
+---
+
+🔥 TRENDING SYSTEM
+
+- Based on engagement velocity
+- Not total views only
+
+---
+
+⚙️ MICROSERVICES
+
+1. MAIN APP SERVER
+
+- Handles UI data
+- Reads from DB only
+
+2. UPLOAD SERVICE (SEPARATE)
+
+- Handles:
+  - Video upload
+  - Thumbnail
+  - Title
+  - Tags
+  - Description
+  - Series selection
+
+RULES:
+
+- If video < 2 min → Shorts
+
+- If > 2 min → Long video
+
+- Series support:
+  
+  - Parts (shorts)
+  - Sessions & Episodes (long videos)
+
+IMPORTANT:
+
+- This service MUST NOT run inside main app
+- Only connects to database
+
+---
+
+3. RECOMMENDATION SERVICE
+
+- Calculates scores
+- Sends ranked feed
+
+---
+
+🗄️ DATABASE DESIGN (IMPORTANT)
+
+Tables:
+
+- users
+- videos
+- shorts
+- series
+- sessions
+- episodes
+- interactions
+- watch_history
+- trending_scores
+
+---
+
+🔁 CONTENT LOGIC
+
+- Series episodes can appear independently in feed
+- Shorts parts can appear randomly
+- Clicking opens full series structure
+
+---
+
+📱 PERFORMANCE RULES
+
+- Lazy loading everywhere
+- Image optimization
+- Video streaming optimization
+- API caching (Redis)
+
+---
+
+🎨 DESIGN SYSTEM
+
+- Dark theme (default)
+- Netflix + YouTube hybrid UI
+- Smooth animations
+- Minimal + modern
+
+---
+
+🚨 FINAL INSTRUCTIONS
+
+- Write clean, production-ready code
+- No dummy logic
+- Fully working navigation
+- Fully working backend APIs
+- Maintain strict modular structure
+- Ensure scalability
+
+Build everything step-by-step and do not skip any feature.

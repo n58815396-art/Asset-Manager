@@ -1,0 +1,209 @@
+You must redesign and fix the UI to match a modern, premium, clean video platform like YouTube + Instagram + Netflix.
+
+DO NOT reuse current UI. Refactor components properly.
+
+---
+
+🎨 GLOBAL DESIGN RULES
+
+- Use clean modern fonts:
+  - Primary: Inter
+  - Secondary: Poppins
+- Font sizes must be balanced (NO oversized headings)
+- Maintain proper spacing (8px grid system)
+- Dark theme only (deep black / dark gray)
+- Use soft shadows, NOT glow
+- Rounded corners: 12px–16px
+- No cluttered UI
+
+---
+
+🏠 HOME PAGE – HERO CAROUSEL (STRICT FIX)
+
+❌ REMOVE:
+
+- Large titles on banner
+- "Play Now" button
+- "More Info" button
+
+✅ NEW DESIGN:
+
+- Banner must be 16:9 ratio
+- Full width edge-to-edge
+- Smooth horizontal auto-slide
+
+TEXT PLACEMENT:
+
+- NO big center text
+- Title must be:
+  - Small size
+  - Bottom-left corner
+  - Subtle (like YouTube/Netflix)
+
+DOT INDICATOR:
+
+- Show dots at bottom center
+- Total dots = total banners (Top 10)
+- Active dot highlighted clearly
+
+INTERACTION:
+
+- Auto-slide (3–5 sec)
+- Swipe enabled
+- Manual scroll enabled
+
+---
+
+🔥 TRENDING PAGE FIX
+
+❌ REMOVE:
+
+- "All" tab
+
+✅ KEEP ONLY:
+
+- Scrolls
+- Videos
+- Series
+
+---
+
+TOP 10 DESIGN:
+
+Each video must have:
+
+- Thumbnail full width
+- Top-left corner:
+  - Ranking number (1,2,3...)
+- Border:
+  - Multi-color gradient border (subtle)
+
+Example style:
+
+- Glow border or gradient stroke
+
+---
+
+🔍 SEARCH PAGE FIX
+
+DEFAULT VIEW:
+
+- Show scrolls grid
+
+GRID RULE:
+
+- 3 items per row
+- Proper spacing
+- Square or 9:16 thumbnails
+
+RESULT LAYOUT:
+
+- Maintain clean grid (NO broken alignment)
+
+---
+
+🎬 SCROLLS PLAYER FIX
+
+POSITION FIX:
+
+- Title, username, caption → move to BOTTOM
+
+RIGHT SIDE:
+
+- Like / Comment / Share / Save icons (vertical)
+
+BOTTOM NAVBAR:
+
+- MUST ALWAYS be visible
+- DO NOT hide on scroll play
+
+---
+
+🏠 HOME FEED STRUCTURE FIX
+
+STRICT ORDER:
+
+1. 4 Scrolls (2x2 grid)
+2. 6 Long videos
+3. 4 Scrolls
+4. 6 Long videos
+   (repeat)
+
+---
+
+🎥 LONG VIDEO CARD FIX
+
+❌ PROBLEM:
+
+- Side spacing (left/right gap)
+
+✅ FIX:
+
+- Thumbnail must be full width
+- Edge-to-edge (no side gap)
+- Same as YouTube mobile
+
+BELOW THUMBNAIL:
+
+- Title
+- Channel
+- Views
+
+---
+
+🔤 FONT FIX (VERY IMPORTANT)
+
+❌ REMOVE:
+
+- Ugly/random fonts
+
+✅ USE:
+
+- Inter (main UI)
+- Poppins (headings)
+
+STYLE:
+
+- Clean
+- Minimal
+- No extra bold everywhere
+
+---
+
+📱 SPACING & ALIGNMENT RULES
+
+- Use consistent padding:
+  - 12px / 16px
+- No overlapping elements
+- No misalignment
+
+---
+
+🎯 FINAL UI QUALITY RULE
+
+UI must feel:
+
+- Clean
+- Premium
+- Minimal
+- Smooth
+
+It should NOT feel:
+
+- Crowded
+- Oversized
+- Unbalanced
+
+---
+
+🚨 STRICT INSTRUCTIONS
+
+- Fix UI component-by-component
+- Do not break functionality
+- Maintain responsiveness
+- Ensure mobile-first layout
+- Match modern app standards (YouTube/Instagram level)
+
+---
+
+Rebuild UI carefully and ensure visual balance everywhere.

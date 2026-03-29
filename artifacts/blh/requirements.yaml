@@ -1,0 +1,15 @@
+packages:
+  "framer-motion": "For smooth cinematic page transitions, banner animations, and interaction hover effects."
+  "lucide-react": "Essential UI icons for standard media platform interactions."
+  "date-fns": "For elegant date formatting in video timestamps and comments."
+  "clsx": "For composing class names for styled components."
+  "tailwind-merge": "For safely merging Tailwind utility classes."
+
+images:
+  - path: "artifacts/blh/public/images/logo.png"
+    description: "A bold, cinematic, minimalist logo for a video streaming platform named BLH. Deep red glowing neon typography on a pitch-black cinematic background."
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react for all data fetching.
+  - Assuming application uses Dark Mode primarily to achieve a cinematic streaming feel.

@@ -1,0 +1,853 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: BLH Video Platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: videos
+    description: Long video operations
+  - name: shorts
+    description: Shorts/Scrolls operations
+  - name: series
+    description: Series operations
+  - name: users
+    description: User operations
+  - name: feed
+    description: Feed and recommendation operations
+  - name: trending
+    description: Trending content
+  - name: search
+    description: Search operations
+  - name: interactions
+    description: User interactions
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /videos:
+    get:
+      operationId: getVideos
+      tags: [videos]
+      summary: Get long videos
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [newest, popular, recommended]
+            default: recommended
+      responses:
+        "200":
+          description: List of videos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideosResponse"
+
+  /videos/{id}:
+    get:
+      operationId: getVideo
+      tags: [videos]
+      summary: Get a single video
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Video detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoDetail"
+
+  /shorts:
+    get:
+      operationId: getShorts
+      tags: [shorts]
+      summary: Get shorts/scrolls
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: List of shorts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortsResponse"
+
+  /shorts/{id}:
+    get:
+      operationId: getShort
+      tags: [shorts]
+      summary: Get a single short
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Short detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortDetail"
+
+  /series:
+    get:
+      operationId: getSeries
+      tags: [series]
+      summary: Get all series
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: List of series
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeriesListResponse"
+
+  /series/{id}:
+    get:
+      operationId: getSeriesById
+      tags: [series]
+      summary: Get series with sessions and episodes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Series detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeriesDetail"
+
+  /feed/home:
+    get:
+      operationId: getHomeFeed
+      tags: [feed]
+      summary: Get personalized home feed
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Home feed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomeFeedResponse"
+
+  /feed/banner:
+    get:
+      operationId: getBannerVideos
+      tags: [feed]
+      summary: Get top 10 banner videos
+      responses:
+        "200":
+          description: Banner videos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BannerResponse"
+
+  /trending:
+    get:
+      operationId: getTrending
+      tags: [trending]
+      summary: Get trending content
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [all, videos, shorts]
+            default: all
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Trending content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrendingResponse"
+
+  /search:
+    get:
+      operationId: search
+      tags: [search]
+      summary: Search videos, shorts, and users
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [all, videos, shorts, users]
+            default: all
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+
+  /search/preview:
+    get:
+      operationId: getSearchPreview
+      tags: [search]
+      summary: Get search page preview content (reels grid)
+      responses:
+        "200":
+          description: Search preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchPreviewResponse"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /users/{id}/videos:
+    get:
+      operationId: getUserVideos
+      tags: [users]
+      summary: Get user's long videos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+      responses:
+        "200":
+          description: User videos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideosResponse"
+
+  /users/{id}/shorts:
+    get:
+      operationId: getUserShorts
+      tags: [users]
+      summary: Get user's shorts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+      responses:
+        "200":
+          description: User shorts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortsResponse"
+
+  /interactions:
+    post:
+      operationId: createInteraction
+      tags: [interactions]
+      summary: Create a user interaction (like, share, save, comment, watch)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInteractionInput"
+      responses:
+        "201":
+          description: Interaction created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interaction"
+
+  /categories:
+    get:
+      operationId: getCategories
+      tags: [videos]
+      summary: Get all categories
+      responses:
+        "200":
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriesResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        bio:
+          type: string
+          nullable: true
+        followerCount:
+          type: integer
+        followingCount:
+          type: integer
+        isVerified:
+          type: boolean
+      required: [id, username, displayName, followerCount, followingCount, isVerified]
+
+    UserProfile:
+      allOf:
+        - $ref: "#/components/schemas/User"
+        - type: object
+          properties:
+            videoCount:
+              type: integer
+            shortCount:
+              type: integer
+            seriesCount:
+              type: integer
+          required: [videoCount, shortCount, seriesCount]
+
+    Video:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        thumbnailUrl:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+        duration:
+          type: integer
+        viewCount:
+          type: integer
+        likeCount:
+          type: integer
+        shareCount:
+          type: integer
+        commentCount:
+          type: integer
+        category:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        channel:
+          $ref: "#/components/schemas/User"
+        seriesId:
+          type: integer
+          nullable: true
+        episodeNumber:
+          type: integer
+          nullable: true
+        sessionNumber:
+          type: integer
+          nullable: true
+      required: [id, title, videoUrl, duration, viewCount, likeCount, shareCount, commentCount, tags, createdAt, channel]
+
+    VideoDetail:
+      allOf:
+        - $ref: "#/components/schemas/Video"
+        - type: object
+          properties:
+            suggestedVideos:
+              type: array
+              items:
+                $ref: "#/components/schemas/Video"
+            comments:
+              type: array
+              items:
+                $ref: "#/components/schemas/Comment"
+            series:
+              $ref: "#/components/schemas/SeriesSummary"
+              nullable: true
+          required: [suggestedVideos, comments]
+
+    Short:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        thumbnailUrl:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+        duration:
+          type: integer
+        viewCount:
+          type: integer
+        likeCount:
+          type: integer
+        shareCount:
+          type: integer
+        commentCount:
+          type: integer
+        musicTitle:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        channel:
+          $ref: "#/components/schemas/User"
+        seriesId:
+          type: integer
+          nullable: true
+        partNumber:
+          type: integer
+          nullable: true
+      required: [id, title, videoUrl, duration, viewCount, likeCount, shareCount, commentCount, tags, createdAt, channel]
+
+    ShortDetail:
+      allOf:
+        - $ref: "#/components/schemas/Short"
+        - type: object
+          properties:
+            comments:
+              type: array
+              items:
+                $ref: "#/components/schemas/Comment"
+            parts:
+              type: array
+              items:
+                $ref: "#/components/schemas/ShortPart"
+          required: [comments, parts]
+
+    ShortPart:
+      type: object
+      properties:
+        id:
+          type: integer
+        partNumber:
+          type: integer
+        title:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+      required: [id, partNumber, title, duration]
+
+    SeriesSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [shorts, videos]
+        sessionCount:
+          type: integer
+        episodeCount:
+          type: integer
+      required: [id, title, type, sessionCount, episodeCount]
+
+    Series:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        thumbnailUrl:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [shorts, videos]
+        viewCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        channel:
+          $ref: "#/components/schemas/User"
+      required: [id, title, type, viewCount, createdAt, channel]
+
+    Session:
+      type: object
+      properties:
+        id:
+          type: integer
+        sessionNumber:
+          type: integer
+        title:
+          type: string
+        episodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Episode"
+      required: [id, sessionNumber, title, episodes]
+
+    Episode:
+      type: object
+      properties:
+        id:
+          type: integer
+        episodeNumber:
+          type: integer
+        title:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+        viewCount:
+          type: integer
+        videoId:
+          type: integer
+      required: [id, episodeNumber, title, duration, viewCount, videoId]
+
+    SeriesDetail:
+      allOf:
+        - $ref: "#/components/schemas/Series"
+        - type: object
+          properties:
+            sessions:
+              type: array
+              items:
+                $ref: "#/components/schemas/Session"
+          required: [sessions]
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        user:
+          $ref: "#/components/schemas/User"
+        likeCount:
+          type: integer
+      required: [id, content, createdAt, user, likeCount]
+
+    Interaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [like, share, save, comment, watch]
+        contentId:
+          type: integer
+        contentType:
+          type: string
+          enum: [video, short]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, type, contentId, contentType, createdAt]
+
+    CreateInteractionInput:
+      type: object
+      properties:
+        userId:
+          type: integer
+        type:
+          type: string
+          enum: [like, share, save, comment, watch]
+        contentId:
+          type: integer
+        contentType:
+          type: string
+          enum: [video, short]
+        content:
+          type: string
+          nullable: true
+        watchDuration:
+          type: integer
+          nullable: true
+      required: [userId, type, contentId, contentType]
+
+    TrendingItem:
+      type: object
+      properties:
+        rank:
+          type: integer
+        score:
+          type: number
+        contentType:
+          type: string
+          enum: [video, short]
+        video:
+          $ref: "#/components/schemas/Video"
+          nullable: true
+        short:
+          $ref: "#/components/schemas/Short"
+          nullable: true
+      required: [rank, score, contentType]
+
+    VideosResponse:
+      type: object
+      properties:
+        videos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required: [videos, total, page, totalPages]
+
+    ShortsResponse:
+      type: object
+      properties:
+        shorts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Short"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required: [shorts, total, page, totalPages]
+
+    SeriesListResponse:
+      type: object
+      properties:
+        series:
+          type: array
+          items:
+            $ref: "#/components/schemas/Series"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required: [series, total, page, totalPages]
+
+    HomeFeedResponse:
+      type: object
+      properties:
+        banner:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+        shorts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Short"
+        videos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+        trending:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrendingItem"
+      required: [banner, shorts, videos, trending]
+
+    BannerResponse:
+      type: object
+      properties:
+        videos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+      required: [videos]
+
+    TrendingResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrendingItem"
+        updatedAt:
+          type: string
+          format: date-time
+      required: [items, updatedAt]
+
+    SearchResponse:
+      type: object
+      properties:
+        shorts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Short"
+        videos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        query:
+          type: string
+      required: [shorts, videos, users, total, query]
+
+    SearchPreviewResponse:
+      type: object
+      properties:
+        reels:
+          type: array
+          items:
+            $ref: "#/components/schemas/Short"
+      required: [reels]
+
+    CategoriesResponse:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+      required: [categories]
